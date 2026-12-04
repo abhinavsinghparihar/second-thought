@@ -1,177 +1,149 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Second Thought — the pause between intention and send</title>
-  <meta name="description" content="Type a half-formed request in any language. Second Thought asks the few multiple-choice questions that matter, then sends a detailed prompt to ChatGPT, Claude, Gemini or Groq-powered chats." />
-  <meta name="theme-color" content="#07080a" />
-  <meta name="referrer" content="no-referrer" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'" />
-  <link rel="icon" href="mark.svg" type="image/svg+xml" />
-  <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="Second Thought" />
-  <meta property="og:title" content="Second Thought — the pause between intention and send" />
-  <meta property="og:description" content="A Chrome extension that asks the few questions that matter before your request reaches the AI." />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Second Thought — the pause between intention and send" />
-  <meta name="twitter:description" content="A Chrome extension that asks the few questions that matter before your request reaches the AI." />
-  <link rel="canonical" href="__SITE_URL__/" />
-  <meta property="og:url" content="__SITE_URL__/" />
-  <meta property="og:image" content="__SITE_URL__/img/hero-pause.jpg" />
-  <meta name="twitter:image" content="__SITE_URL__/img/hero-pause.jpg" />
-  <script src="boot.js"></script>
-  <link rel="stylesheet" href="style.css" />
-</head>
-<body>
-  <div class="grain" aria-hidden="true"></div>
-  <div class="bar-top" aria-hidden="true"></div>
-  <div class="bar-bot" aria-hidden="true"></div>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctitle%3ESecond Thought%3C/title%3E%3Ccircle cx=%2250%22 cy=%2250%22 r=%2250%22 fill=%22%230B0B0F%22/%3E%3Cg fill=%22%23fff%22%3E%3Crect x=%2245.20%22 y=%2226.80%22 width=%2235.20%22 height=%223.20%22/%3E%3Crect x=%2260.60%22 y=%2230.00%22 width=%223.60%22 height=%2244.80%22/%3E%3C/g%3E%3Cpath d=%22M46.80 44.40 C46.80 38.00 28.40 37.20 28.40 43.60 C28.40 50.80 46.00 49.20 46.00 58.80 C46.00 67.60 26.00 66.80 25.52 58.80%22 fill=%22none%22 stroke=%22%23fff%22 stroke-width=%226.72%22/%3E%3C/svg%3E"><title>Second Thought — the pause between intention and send</title>
+<style>
+:root{--bg:#F4F0EC;--ink:#1B1D26;--mut:#9A939A;--acc:#FF6B4A;--lav:#C9C4E8;--sand:#F3D9C4;--ice:#CFE3EE;--dark:#12131A;--u:1;--hfs:100px;--cw:200;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#F4F0EC}}
+*{box-sizing:border-box;margin:0}html{overflow-x:clip;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{background:var(--bg);color:var(--ink);font:500 16px/1.4 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+nav{position:fixed;inset:0 0 auto;height:76px;padding:env(safe-area-inset-top,0px) clamp(16px,3vw,40px) 0;display:flex;align-items:center;justify-content:space-between;z-index:50;transition:color .3s}
+nav a{color:inherit;text-decoration:none}.links{display:flex;gap:28px;font-size:15px;color:var(--mut)}.links a:hover{color:var(--ink)}
+.lg{height:38px;width:38px;border-radius:50%;display:block}.logo{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:-.02em}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:var(--bg);border-radius:12px;padding:0 18px;height:42px;font-weight:600;font-size:15px;text-decoration:none;transition:.2s}
+.btn:hover{background:#2E3546;transform:translateY(-1px)}.btn.o{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+body.dn nav{color:#fff}body.dn .links{color:#8C8F9A}body.dn nav .btn{background:#fff;color:var(--ink)}
+@media(max-width:819px){.links{display:none}}
+.hero{height:100vh;height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:90px 20px 40px}
+.tag{font-size:clamp(12px,1.4vw,14px);letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin-bottom:22px}
+#h{display:flex;align-items:center;justify-content:center;font-size:var(--hfs);font-weight:600;letter-spacing:-.035em;line-height:1;min-height:1.1em;white-space:nowrap}
+#h .c{display:inline-block;max-width:0;opacity:0;overflow:hidden;transition:max-width .28s cubic-bezier(.25,.75,.2,1),opacity .2s;padding-bottom:.08em}
+#h .c.on{max-width:1.2em;opacity:1}#h .sp.on{max-width:.3em}
+#h .i{width:calc(var(--hfs)*.5);height:calc(var(--hfs)*.5);margin-left:calc(var(--hfs)*.1);flex:none;transition:transform .35s,width .35s,margin .35s,opacity .3s;transform:scale(0);image-rendering:pixelated}
+#h .i.on{transform:scale(1)}#h .i.x{transform:scaleY(.15) rotate(-40deg);width:0;margin:0;opacity:0}
+.sub{max-width:520px;margin:28px auto 30px;color:#5B5A62;font-size:clamp(15px,1.6vw,18px);opacity:0;transform:translateY(8px);transition:.7s}
+.cta{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;opacity:0;transition:.7s .15s}.show{opacity:1!important;transform:none!important}
+#story{height:700vh;position:relative}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.proc{position:absolute;top:17%;left:0;right:0;text-align:center;padding:0 16px;z-index:4;font-size:clamp(28px,3.4vw,52px);font-weight:500;letter-spacing:-.03em;line-height:1.12;opacity:0}
+.proc b{color:var(--mut);font-weight:500}.proc p{font-size:clamp(14px,1.2vw,17px);letter-spacing:0;color:#5B5A62;margin-top:14px;font-weight:400}
+.cards{position:absolute;inset:0;z-index:2}
+.card{position:absolute;left:0;top:0;width:calc(var(--cw)*1px);height:calc(var(--cw)*1.32px);margin:calc(var(--cw)*-.66px) 0 0 calc(var(--cw)*-.5px);border-radius:calc(var(--cw)*.075px);padding:calc(var(--cw)*.075px);display:flex;flex-direction:column;gap:calc(var(--cw)*.04px);box-shadow:0 calc(var(--cw)*.03px) calc(var(--cw)*.09px) rgba(31,36,48,.16),inset 0 0 0 1px rgba(255,255,255,.4);will-change:transform;font-size:calc(var(--cw)*.075px)}
+.card small{opacity:.55;font-size:.78em;letter-spacing:.08em;text-transform:uppercase}.card h4{font-size:1.35em;line-height:1.15;letter-spacing:-.02em;margin-bottom:.3em}
+.card span{background:rgba(255,255,255,.7);border-radius:.7em;padding:.5em .7em;font-size:.95em}.card span.s{background:var(--ink);color:#fff}
+.panel{position:absolute;inset:0;z-index:6;background:linear-gradient(160deg,#C0C9D9,#EFCEBE 70%,#F6DCCB);display:flex;align-items:center;justify-content:center;clip-path:inset(100% 50% 0 50%);pointer-events:none}
+.demo{width:min(1040px,92vw);display:grid;grid-template-columns:1fr 60px 1fr;gap:12px;align-items:center;transform-origin:center}
+.box{background:rgba(255,255,255,.72);backdrop-filter:blur(8px);border-radius:22px;padding:clamp(14px,2vw,26px);box-shadow:0 20px 50px rgba(60,52,70,.18);min-height:200px}
+.box small{color:var(--mut);letter-spacing:.1em;text-transform:uppercase;font-size:11px}.box p{font-size:clamp(14px,1.5vw,19px);margin-top:10px;line-height:1.45}
+.q{display:inline-block;background:var(--ink);color:#fff;border-radius:999px;padding:6px 12px;margin:10px 6px 0 0;font-size:clamp(12px,1.1vw,14px)}.q.l{background:#fff;color:var(--ink)}
+.arr{font-size:34px;text-align:center;color:var(--acc)}
+.sw{position:absolute;font-size:clamp(26px,3.6vw,56px);font-weight:600;letter-spacing:-.03em;color:var(--ink);opacity:0;transform:translateY(14px);transition:.7s}
+.sw b{color:#8D8893;font-weight:600}.sw.a{left:clamp(16px,3vw,40px);top:96px}.sw.z{right:clamp(16px,3vw,40px);bottom:clamp(24px,5vh,48px);text-align:right}
+.black{position:absolute;inset:0;background:var(--dark);opacity:0;z-index:8;pointer-events:none}
+@media(max-width:819px){.demo{grid-template-columns:1fr}.arr{transform:rotate(90deg);height:34px}.box{min-height:0}.panel{align-items:center;padding:150px 0 100px}.sw.a{top:78px}}
+#man{height:700vh;background:var(--dark);position:relative;color:#fff}
+.ms{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.tr{position:absolute;left:0;top:50%;display:flex;align-items:center;gap:calc(var(--mfs)*.32);white-space:nowrap;font-size:var(--mfs);letter-spacing:-.03em;font-weight:600;will-change:transform;transform:translateY(-50%)}
+.tr .w b{color:#6E7180;font-weight:600}.tr .ch{display:inline-block;opacity:0;transform:translateY(.55em) rotate(14deg);transform-origin:0 100%;transition:opacity .5s,transform .5s cubic-bezier(.2,.8,.2,1)}
+.tr .on .ch,.tr .on.ch{opacity:1;transform:none}
+.lb{display:inline-block;color:var(--ink);border-radius:.16em;padding:.28em .62em .3em;font-size:.42em;box-shadow:0 .12em .3em rgba(0,0,0,.35);transform:scale(0) rotate(-14deg);transition:transform .55s cubic-bezier(.3,1.5,.5,1)}
+.lb.on{transform:scale(1) rotate(var(--r,0deg))}
+.ob{display:inline-block;width:calc(var(--mfs)*.9);height:calc(var(--mfs)*.9);transform:scale(0);transition:transform .55s cubic-bezier(.3,1.5,.5,1)}.ob.on{transform:scale(1) rotate(var(--r,0deg))}
+.grp{display:flex;flex-direction:column;gap:.1em;align-items:center}
+.sec{background:var(--dark);color:#fff;padding:clamp(60px,10vw,120px) clamp(16px,5vw,60px)}.sec h2{font-size:clamp(28px,4.4vw,56px);letter-spacing:-.035em;line-height:1.05;margin-bottom:14px}.sec h2 b{color:#6E7180}.sec .lead{color:#8C8F9A;max-width:620px;margin-bottom:36px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;max-width:1100px;counter-reset:s}.stp{background:#1b1d27;border-radius:20px;padding:22px;counter-increment:s}.stp:before{content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--acc);color:#fff;font-weight:700;margin-bottom:14px}.stp h3{font-size:18px;margin-bottom:8px;letter-spacing:-.02em}.stp p,.stp li{color:#9aa0ad;font-size:15px}.stp ul{padding-left:18px}.stp a{color:#fff}
+code{background:#262a36;border-radius:6px;padding:2px 6px;font-size:.9em}.note{max-width:1100px;margin-top:18px;border:1.5px dashed #3a3f4e;border-radius:16px;padding:16px 20px;color:#9aa0ad;font-size:15px}.note b{color:#fff}
+.ct{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px;max-width:900px;margin-top:10px}.cc{display:block;background:#1b1d27;border-radius:18px;padding:20px;color:#fff;text-decoration:none;transition:.2s}.cc:hover{background:#262a36;transform:translateY(-2px)}.cc small{display:block;color:#8C8F9A;letter-spacing:.1em;text-transform:uppercase;font-size:11px;margin-bottom:6px}.cc.off{opacity:.45;pointer-events:none}
+footer{text-align:left}footer .lg{height:64px;width:64px;margin-bottom:14px}footer .btn{margin-top:0}
+footer{background:var(--dark);color:#8C8F9A;padding:30px clamp(16px,5vw,60px) 50px;font-size:14px;border-top:1px solid #23262f}
+@media(prefers-reduced-motion:reduce){#story,#man{height:auto}.stage,.ms{position:relative;height:auto;min-height:100vh}.tr{position:static;transform:none;flex-wrap:wrap;white-space:normal;padding:60px 20px}}
+</style></head><body>
+<nav><a class="logo" href="#top" aria-label="Second Thought home"><img src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctitle%3ESecond Thought%3C/title%3E%3Ccircle cx=%2250%22 cy=%2250%22 r=%2250%22 fill=%22%230B0B0F%22/%3E%3Cg fill=%22%23fff%22%3E%3Crect x=%2245.20%22 y=%2226.80%22 width=%2235.20%22 height=%223.20%22/%3E%3Crect x=%2260.60%22 y=%2230.00%22 width=%223.60%22 height=%2244.80%22/%3E%3C/g%3E%3Cpath d=%22M46.80 44.40 C46.80 38.00 28.40 37.20 28.40 43.60 C28.40 50.80 46.00 49.20 46.00 58.80 C46.00 67.60 26.00 66.80 25.52 58.80%22 fill=%22none%22 stroke=%22%23fff%22 stroke-width=%226.72%22/%3E%3C/svg%3E" alt="Second Thought logo" class="lg">Second Thought</a>
+<div class="links"><a href="#top">Home</a><a href="#story">How it works</a><a href="#demo">Demo</a><a href="#man">Why</a><a href="#setup">Setup</a><a href="#contact">Contact</a></div>
+<a class="btn" href="https://github.com/abhinavsinghparihar/second-thought/releases/latest/download/second-thought-extension.zip">Get the extension <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></nav>
 
-  <header class="nav" id="nav">
-    <a class="brand" href="#hero" aria-label="Second Thought — top">
-      <svg class="st-mark" viewBox="0 0 64 64" aria-hidden="true"><circle class="disc" cx="32" cy="32" r="32"/><text class="ess" x="11" y="46">S</text><path class="tee" d="M32 14h24M44 14v36"/></svg>
-      Second Thought
-    </a>
-    <nav aria-label="Primary">
-      <a href="#how">How it works</a><a href="#demo">Try it</a><a href="#works">Works with</a><a href="#install">Download</a>
-    </nav>
-  </header>
+<header class="hero" id="top"><div class="tag">Requirement discovery for AI</div>
+<h1 id="h" aria-label="Second Thought"></h1>
+<p class="sub" id="sub">The pause between intention and send. Press enter on a vague prompt and Second Thought asks a few sharp questions, then sends a better brief.</p>
+<div class="cta" id="cta"><a class="btn" href="#setup">Set it up in 1 minute</a><a class="btn o" href="#story">See how it works</a></div></header>
 
-  <main>
-    <section id="hero">
-      <div class="hero-bg" aria-hidden="true"></div>
-      <div class="hero-vignette" aria-hidden="true"></div>
-      <div class="hero-glow" aria-hidden="true"></div>
-      <div class="hero-inner">
-        <p class="mono hero-kicker">A browser extension for every AI chat</p>
-        <h1 class="hero-title" aria-label="Second thought.">
-          <span class="ln"><span>Second</span></span>
-          <span class="ln"><span><em>thought.</em></span></span>
-        </h1>
-        <p class="hero-sub">The pause between intention and send. Say it in any language — we ask the few questions that matter.</p>
-        <div class="type-demo" aria-hidden="true"><span class="lang" id="typeLang">EN</span><span class="txt"><span id="typeText"></span><span class="caret"></span></span></div>
-        <div class="cta-row">
-          <a class="btn primary" href="https://github.com/abhinavsinghparihar/second-thought/releases/latest/download/second-thought-extension.zip" rel="noopener">Download for Chrome</a>
-          <a class="btn" href="#install">Install guide</a>
-          <a class="btn" href="#demo">See it think</a>
-        </div>
-      </div>
-      <div class="scroll-cue" aria-hidden="true"></div>
-    </section>
+<section id="story"><div class="stage">
+<div class="proc" id="proc"><b>From</b> vague <b>to</b> specific<br>in <b>one</b> pause<p>Four questions. Fifteen seconds. Your words stay on top.</p></div>
+<div class="cards" id="cards"></div>
+<div class="panel" id="panel"><div class="sw a" id="sa"><b>Not just</b> prompts</div>
+<div class="demo" id="demo"><div class="box"><small>You type</small><p>“i want a laptop”</p><small style="display:block;margin-top:14px">31% specified</small><span class="q">Budget?</span><span class="q l">Use case?</span><span class="q">Screen size?</span><span class="q l">OS?</span></div><div class="arr">→</div><div class="box"><small>AI receives</small><p><b>“i want a laptop”</b><br>Budget ₹60–80k · coding + light editing · 14–15″ · Windows · battery 8h+ · needs: a ranked shortlist with trade-offs.</p></div></div>
+<div class="sw z" id="sz"><b>Real</b> answers <b>that</b> fit</div></div>
+<div class="black" id="black"></div></div></section>
 
-    <div class="stripe" aria-hidden="true">
-      <div class="mq">
-        <span>Any language</span><span>Instant questions</span><span>One tap answers</span><span>Detailed prompt</span><span>ChatGPT · Claude · Gemini · Groq</span><span>Keys stay on your device</span>
-        <span>Any language</span><span>Instant questions</span><span>One tap answers</span><span>Detailed prompt</span><span>ChatGPT · Claude · Gemini · Groq</span><span>Keys stay on your device</span>
-      </div>
-    </div>
+<section id="man"><div class="ms"><div class="tr" id="tr"></div></div></section>
+<section class="sec" id="setup"><h2><b>Set it up</b> in four steps.</h2><p class="lead">Second Thought is installed manually (it is not on the Chrome Web Store yet), works in Chrome and Edge, and runs fully offline in its default local mode. A key is only needed for AI mode.</p>
+<div class="steps"><div class="stp"><h3>Download</h3><p>Get <a href="https://github.com/abhinavsinghparihar/second-thought/releases/latest/download/second-thought-extension.zip"><code>second-thought-extension.zip</code></a> from the latest GitHub Release and extract it to a folder you will keep.</p></div>
+<div class="stp"><h3>Load it</h3><p>Open <code>chrome://extensions</code> (or <code>edge://extensions</code>), turn on <b>Developer mode</b>, click <b>Load unpacked</b> and pick the folder that contains <code>manifest.json</code>.</p></div>
+<div class="stp"><h3>Pin it</h3><p>Pin Second Thought to the toolbar, then open ChatGPT, Claude, Gemini or Copilot and press send on a vague request. It pauses once and asks.</p></div>
+<div class="stp"><h3>Add a free key (optional)</h3><ul><li>Open the extension <b>Settings</b>, choose Gemini or Groq, paste the key, save.</li><li>Gemini: free key at <a href="https://aistudio.google.com/app/apikey">aistudio.google.com</a>.</li><li>Groq: free key at <a href="https://console.groq.com/keys">console.groq.com</a>.</li></ul></div></div>
+<div class="note"><b>Good to know.</b> To update, download the newest ZIP and repeat. Your key stays in your browser only. The project is pre-1.0 and support for each chat site is tested on fixtures, not yet fully verified on the live sites. Stuck? Open an issue on GitHub or write to me in the Contact section.</div></section>
+<footer id="contact"><div class="sec" style="padding:0 0 30px;background:none"><h2><b>Say</b> hello.</h2><p class="lead" style="margin-bottom:20px">Built by Abhinav Singh Parihar. Feedback, bugs and ideas are welcome.</p>
+<div class="ct"><a class="cc" id="c-li" target="_blank" rel="noopener"><small>LinkedIn</small>Abhinav Singh Parihar</a><a class="cc" id="c-gh" target="_blank" rel="noopener"><small>GitHub</small>github.com/abhinavsinghparihar</a><a class="cc" id="c-em"><small>Email</small><span id="c-emt">Write to me</span></a></div></div>
+<img src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctitle%3ESecond Thought%3C/title%3E%3Ccircle cx=%2250%22 cy=%2250%22 r=%2250%22 fill=%22%230B0B0F%22/%3E%3Cg fill=%22%23fff%22%3E%3Crect x=%2245.20%22 y=%2226.80%22 width=%2235.20%22 height=%223.20%22/%3E%3Crect x=%2260.60%22 y=%2230.00%22 width=%223.60%22 height=%2244.80%22/%3E%3C/g%3E%3Cpath d=%22M46.80 44.40 C46.80 38.00 28.40 37.20 28.40 43.60 C28.40 50.80 46.00 49.20 46.00 58.80 C46.00 67.60 26.00 66.80 25.52 58.80%22 fill=%22none%22 stroke=%22%23fff%22 stroke-width=%226.72%22/%3E%3C/svg%3E" alt="Second Thought" class="lg"><p>Second Thought · The pause between intention and send · MIT licence · <a href="https://github.com/abhinavsinghparihar/second-thought" style="color:#fff">Source code</a></p></footer>
 
-    <section class="scene" aria-label="Cinematic divider">
-      <div class="plate p-theatre" data-speed="0.18" aria-hidden="true"></div>
-      <p class="reveal">Most bad answers begin with a good question that was never finished.</p>
-    </section>
-
-    <section class="wrap block" id="how">
-      <p class="mono reveal">How it works</p>
-      <h2 class="h2 reveal d1">Four beats. Fifteen seconds.</h2>
-      <p class="lede reveal d2">You write “i want a laptop”. Before it reaches the model, a panel opens in the same chat with the questions a good salesperson would ask — in your language. You tap. It builds the brief and sends it.</p>
-      <div class="steps">
-        <article class="step reveal"><img src="img/card-composer.jpg" alt="" loading="lazy" width="864" height="1216" /><span class="n">01</span><div class="body"><h3>Type anything</h3><p>Half a sentence, in English, हिन्दी, 中文, Español — whatever you think in.</p></div></article>
-        <article class="step reveal d1"><img src="img/card-keys.jpg" alt="" loading="lazy" width="864" height="1216" /><span class="n">02</span><div class="body"><h3>Pop-up MCQs</h3><p>Topic-specific, multiple choice, instant. For a laptop: use, budget, size, OS.</p></div></article>
-        <article class="step reveal d2"><img src="img/card-screen.jpg" alt="" loading="lazy" width="864" height="1216" /><span class="n">03</span><div class="body"><h3>Detailed prompt</h3><p>Your words stay on top. Your answers become a precise, structured brief.</p></div></article>
-        <article class="step reveal d3"><img src="img/card-think.jpg" alt="" loading="lazy" width="864" height="1216" /><span class="n">04</span><div class="body"><h3>Sent for you</h3><p>Placed in the composer and submitted — you review it first, always.</p></div></article>
-      </div>
-    </section>
-
-    <section class="wrap block" id="demo">
-      <p class="mono reveal">Live demo</p>
-      <h2 class="h2 reveal d1">Watch a vague request become a brief.</h2>
-      <div class="demo">
-        <div class="demo-left reveal">
-          <p class="lede">Pick a language, then answer the questions. This runs entirely in your browser — nothing is sent anywhere.</p>
-          <div class="tabs" role="tablist" aria-label="Demo language" id="tabs"></div>
-          <div class="chatbox"><small class="mono">What you typed</small><span id="demoReq"></span></div>
-        </div>
-        <div class="panel reveal d1" aria-live="polite">
-          <div class="panel-head">
-            <svg class="st-mark" viewBox="0 0 64 64" aria-hidden="true"><circle class="disc" cx="32" cy="32" r="32"/><text class="ess" x="11" y="46">S</text><path class="tee" d="M32 14h24M44 14v36"/></svg>
-            <strong>Second Thought</strong><span class="pill" id="pill">Demo</span>
-          </div>
-          <div class="progress"><i id="bar"></i></div>
-          <div class="panel-body" id="panelBody"></div>
-          <div class="panel-foot"><button class="skip" id="restart" type="button">Start over</button><span class="mono" id="stepLabel"></span></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="scene" aria-label="Cinematic divider">
-      <div class="plate p-rain" data-speed="0.22" aria-hidden="true"></div>
-      <p class="reveal">You only notice the missing detail after the answer arrives. Not anymore.</p>
-    </section>
-
-    <section class="wrap block" id="works">
-      <p class="mono reveal">Works with</p>
-      <h2 class="h2 reveal d1">Honest labels.</h2>
-      <p class="lede reveal d2">The questions come from the AI model you choose (your own key, sent straight from your browser). The finished prompt goes into whichever chat you are already using.</p>
-      <div class="pairs">
-        <article class="reveal"><h3>ChatGPT</h3><p>Read, insert and submit, covered by a DOM fixture. Not yet confirmed against the live site in this build.</p><span class="mono tag">Fixture-tested</span></article>
-        <article class="reveal d1"><h3>Claude · Gemini</h3><p>Fixture-tested on layered selectors. A site redesign can break them.</p><span class="mono tag">Partial</span></article>
-        <article class="reveal d2"><h3>Copilot</h3><p>Heuristic selectors, never verified against the live site.</p><span class="mono tag">Not tested</span></article>
-        <article class="reveal"><h3>Groq</h3><p>Fastest way to get instant questions: add a Groq key in Settings. For a Groq chat page, add its hostname under Custom sites.</p><span class="mono tag">API: yes · Chat page: custom site</span></article>
-        <article class="reveal d1"><h3>Gemini · OpenAI · Anthropic · OpenRouter · Ollama</h3><p>Pick any as the question engine. Ollama keeps everything on your machine.</p><span class="mono tag">Bring your own key</span></article>
-        <article class="reveal d2"><h3>Security</h3><p>Closed shadow DOM, text-only rendering, no eval, no remote code, no telemetry.</p><span class="mono tag">Local-first</span></article>
-      </div>
-    </section>
-
-    <section class="scene" aria-label="Cinematic divider">
-      <div class="plate p-horizon" data-speed="0.16" aria-hidden="true"></div>
-      <p class="reveal">The pause is the product.</p>
-    </section>
-
-    <section class="wrap block" id="install">
-      <p class="mono reveal">Download</p>
-      <h2 class="h2 reveal d1">Two minutes, no account.</h2>
-      <div class="dl reveal d2">
-        <div class="dl-main">
-          <a class="btn primary" id="dlBtn" href="https://github.com/abhinavsinghparihar/second-thought/releases/latest/download/second-thought-extension.zip" rel="noopener">Download for Chrome</a>
-          <p class="mono dl-meta">Version 0.3.0 (pre-1.0) · Chrome 116+ or Edge · second-thought-extension.zip · about 130 KB</p>
-        </div>
-        <div class="dl-links">
-          <a class="btn" href="#guide">Installation guide</a>
-          <a class="btn" href="https://github.com/abhinavsinghparihar/second-thought" rel="noopener">View source on GitHub</a>
-          <a class="btn" href="https://github.com/abhinavsinghparihar/second-thought/issues/new" rel="noopener">Report an issue</a>
-          <a class="btn" href="https://github.com/abhinavsinghparihar/second-thought/releases" rel="noopener">All releases</a>
-        </div>
-      </div>
-      <p class="note reveal d2"><b>Manual install.</b> Second Thought is not on the Chrome Web Store. You load it yourself in developer mode, and Chrome will not update it for you: to update, download the newest ZIP and repeat the steps below.</p>
-      <h3 class="h3 reveal" id="guide">Installation guide</h3>
-      <ol class="install reveal d2">
-        <li><b>Download</b> <code>second-thought-extension.zip</code> with the button above.</li>
-        <li><b>Extract</b> the ZIP into a folder you will keep (Chrome reads it from there, so do not delete it afterwards). That folder must contain <code>manifest.json</code> directly.</li>
-        <li>Open <code>chrome://extensions</code> in a new tab.</li>
-        <li>Turn on <b>Developer mode</b> (top-right switch).</li>
-        <li>Click <b>Load unpacked</b>.</li>
-        <li>Select the extracted folder that contains <code>manifest.json</code>.</li>
-        <li>Click the puzzle icon in the toolbar and <b>pin</b> Second Thought. Then open Settings and add a Groq, Gemini, OpenAI or Anthropic key. It is stored only on this device.</li>
-      </ol>
-      <p class="note reveal">Chrome may show a “Disable developer mode extensions” prompt at startup. That is normal for manually loaded extensions. Only install ZIPs from this repository’s Releases page.</p>
-    </section>
-  </main>
-
-  <footer>
-    <div class="fg">
-      <div>
-        <p class="brand-lg"><svg class="st-mark" viewBox="0 0 64 64" aria-hidden="true"><circle class="disc" cx="32" cy="32" r="32"/><text class="ess" x="11" y="46">S</text><path class="tee" d="M32 14h24M44 14v36"/></svg>Second Thought</p>
-        <p class="lede mt-24">Requirement discovery for AI chats. Your original message always survives.</p>
-      </div>
-      <div><p class="mono">Product</p><ul><li>Any-language questions</li><li>Pop-up multiple choice</li><li>Detailed prompt</li><li>Same-chat send</li></ul></div>
-      <div><p class="mono">Project</p><ul><li><a href="https://github.com/abhinavsinghparihar/second-thought" rel="noopener">GitHub</a></li><li><a href="https://github.com/abhinavsinghparihar/second-thought/issues" rel="noopener">Issues</a></li><li><a href="https://github.com/abhinavsinghparihar/second-thought/releases" rel="noopener">Releases</a></li></ul></div>
-      <div><p class="mono">Trust</p><ul><li>No prompt log</li><li>No remote scripts</li><li>Keys stay local</li></ul></div>
-    </div>
-    <div class="bar"><span>© 2026 Second Thought</span><span>Built for people who think twice.</span></div>
-  </footer>
-
-  <script src="app.js"></script>
-</body>
-</html>
+<script>
+const $=id=>document.getElementById(id),cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),eio=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,lerp=(a,b,t)=>a+(b-a)*t;
+let W,H,M,cw,mfs;
+function size(){W=innerWidth;H=innerHeight;M=W<820&&W<H*1.1;const r=document.documentElement.style;
+ r.setProperty('--hfs',(M?Math.min(W*.115,H*.09):Math.min(W*.074,H*.135))+'px');
+ cw=M?Math.min(W*.34,H*.22):Math.min(W/1440,H/780)*218;r.setProperty('--cw',cw);mfs=M?Math.min(W*.11,H*.075):Math.min(W*.05,H*.1);r.setProperty('--mfs',mfs+'px')}
+size();
+/* pixel icons */
+const pal={k:'#1B1D26',w:'#fff',a:'#FF6B4A',b:'#7DA3BB'};
+const IC=[[".kkkkk.","kwwwwwk","kwkwkwk","kwwwwwk",".kkkkk.","..kk...","..k...."],["..kkk..",".kaaak.",".k..ak.","...ak..","..ak...",".......","..ak..."],["......k",".....ka","k...ka.","ka.ka..",".kaa...","..k....","......."],["k......","kkk....","kaaak..","kaaaaak","kaaak..","kkk....","k......"],["kaa.kaa","kaa.kaa","kaa.kaa","kaa.kaa","kaa.kaa","kaa.kaa","kaa.kaa"]];
+const svg=r=>'<svg viewBox="0 0 7 7" shape-rendering="crispEdges">'+r.map((s,y)=>[...s].map((c,x)=>pal[c]?`<rect x="${x}" y="${y}" width="1.02" height="1.02" fill="${pal[c]}"/>`:'').join('')).join('')+'</svg>';
+const h=$('h'),TXT='Second Thought';
+h.innerHTML=[...TXT].map(c=>c==' '?'<span class="c sp">&nbsp;</span>':`<span class="c">${c}</span>`).join('')+IC.map(r=>`<span class="i">${svg(r)}</span>`).join('');
+const cs=[...h.querySelectorAll('.c')],is=[...h.querySelectorAll('.i')];
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function intro(){is.forEach((e,j)=>setTimeout(()=>e.classList.add('on'),200+j*70));
+ let n=0;const step=reduce?0:200;setTimeout(function t(){if(n<cs.length){cs[n].classList.add('on');const left=Math.ceil(is.length*(cs.length-n-1)/cs.length);is.forEach((e,j)=>{if(j<is.length-left)e.classList.add('x')});n++;setTimeout(t,step)}else{$('sub').classList.add('show');$('cta').classList.add('show')}},reduce?0:1300)}
+intro();
+/* cards */
+const Q=[["Budget","What range?","₹40k–60k","Under ₹40k"],["Use case","Mostly for…","Coding","Gaming"],["Platform","Prefer…","Windows","macOS"],["Size","Screen…","14 inch","16 inch"],["Output","Give me…","Shortlist","One pick"],["Tone","Explain…","Simply","Deeply"],["Deadline","Need by…","This week","No rush"],["Language","Reply in…","Hinglish","English"]];
+const bg=['#EFCEBE','#C9C4E8','#CFE3EE','#F3D9C4','#E6D5EA','#D5E6D8','#F6E3B5','#C0C9D9'];
+const N=Q.length,cards=$('cards');
+Q.forEach((q,i)=>{const d=document.createElement('div');d.className='card';d.style.background=bg[i];d.innerHTML=`<small>${q[0]}</small><h4>${q[1]}</h4><span class="s">${q[2]}</span><span>${q[3]}</span><span>Other…</span>`;cards.appendChild(d)});
+const cd=[...cards.children],cur=cd.map(()=>({x:W/2,y:H*1.4,r:8,o:0}));
+function step(R){return 2*Math.asin(Math.min(1,1.05*cw/(2*R)))}
+function arc(i,R,cy,shift){const s=((i+shift)%N+N)%N-(N-1)/2,a=s*step(R);return{x:W/2+R*Math.sin(a),y:cy-R*Math.cos(a),r:a*57.3,o:Math.abs(a)<1.1?1:0}}
+function pile(i){return{x:W/2+((i%3)-1)*cw*.08,y:H*.62+(((i*7)%5)-2)*cw*.04,r:(i%2?1:-1)*(4+i*1.3),o:1}}
+function pose(i,p){const f=arc(i,M?W*1.35:1250*W/1440,H*(M?.9:.88)+(M?W*1.35:1250*W/1440),0),s=pile(i),wR=M?W*1.2:900*W/1440,w=arc(i,wR,H*(M?.76:.82)+wR,-3*eio(cl((p-.41)/.16)));
+ let a=f,b=s,t=eio(cl((p-.21)/.1));if(p<.21){return{...f,o:i<6?1:0}}
+ let m={x:lerp(f.x,s.x,t),y:lerp(f.y,s.y,t),r:lerp(f.r,s.r,t),o:lerp(i<6?1:0,1,t)};
+ if(p>.31){const u=eio(cl((p-.31)/.1));m={x:lerp(s.x,w.x,u),y:lerp(s.y,w.y,u),r:lerp(s.r,w.r,u),o:lerp(1,w.o,u)}}return m}
+/* sky panel + words */
+let pg=0,sw=false;
+function frame(){const st=$('story').getBoundingClientRect(),p=cl(-st.top/(st.height-H));
+ $('proc').style.opacity=cl((p-.03)/.04)*(p>.62?cl(1-(p-.62)/.05):1);
+ cd.forEach((c,i)=>{const t=pose(i,p),k=cur[i],f=.06+(i%4)*.01+.04;k.x+=(t.x-k.x)*f;k.y+=(t.y-k.y)*f;k.r+=(t.r-k.r)*f;k.o+=(t.o-k.o)*f;
+  c.style.opacity=k.o;c.style.transform=`translate(${k.x}px,${k.y}px) rotate(${k.r}deg)`;c.style.pointerEvents='none'});
+ const want=cl((p-.62)/.14);pg+=(want-pg)*.09;const e=eio(pg),ins=lerp(M?[40,29]:[40,35],[0,0],0)||0;
+ const tp=lerp(M?34:40,0,e),sd=lerp(M?29:41,0,e);$('panel').style.clipPath=`inset(${lerp(M?42:38,0,e)}% ${lerp(M?29:41.5,0,e)}% ${lerp(M?42:38,0,e)}% ${lerp(M?29:41.5,0,e)}% round ${lerp(14,0,e)}px)`;
+ $('panel').style.pointerEvents=pg>.9?'auto':'none';document.querySelector('.demo').style.transform=`scale(${lerp(.6,1,e)})`;
+ if(pg>.97&&!sw){sw=true;$('sa').classList.add('show');setTimeout(()=>$('sz').classList.add('show'),450)}if(pg<.5&&sw){sw=false;$('sa').classList.remove('show');$('sz').classList.remove('show')}
+ $('black').style.opacity=cl((p-.9)/.08);
+ const mr=$('man').getBoundingClientRect(),mp=cl(-mr.top/(mr.height-H)),tr=$('tr');
+ tr.style.transform=`translate(${lerp(W*.06,-(tr.scrollWidth-W*.9),mp)}px,-50%)`;
+ document.body.classList.toggle('dn',p>.93||mr.top<H*.5);
+ if(mr.top<H*.2||reduce)tr.querySelectorAll('[data-r]:not(.on)').forEach(x=>{if(x.getBoundingClientRect().left<W*(M?.92:.86)||reduce)reveal(x)});
+ requestAnimationFrame(frame)}
+function reveal(x){x.classList.add('on');if(x.dataset.w)x.querySelectorAll('.ch').forEach((c,i)=>setTimeout(()=>c.classList.add('on'),i*35))}
+/* manifesto track */
+const lab=(t,c,r)=>`<span class="lb" data-r style="background:${c};--r:${r}deg">${t}</span>`,ob=(c,r,sh)=>`<span class="ob" data-r style="--r:${r}deg"><svg viewBox="0 0 40 40">${sh(c)}</svg></span>`;
+const star=c=>`<path fill="${c}" d="M20 2c1 11 5 17 18 18-13 1-17 7-18 18-1-11-5-17-18-18 13-1 17-7 18-18z"/>`,orb=c=>`<circle cx="20" cy="20" r="17" fill="${c}"/><circle cx="14" cy="13" r="5" fill="#fff" opacity=".6"/>`,cap=c=>`<rect x="2" y="12" width="36" height="16" rx="8" fill="${c}"/><rect x="2" y="12" width="18" height="16" rx="8" fill="#fff" opacity=".85"/>`,chat=c=>`<rect x="3" y="5" width="34" height="24" rx="8" fill="${c}"/><path d="M10 29v7l8-7z" fill="${c}"/><circle cx="13" cy="17" r="2.2" fill="#1B1D26"/><circle cx="20" cy="17" r="2.2" fill="#1B1D26"/><circle cx="27" cy="17" r="2.2" fill="#1B1D26"/>`;
+const wd=(t,g)=>`<span class="w" data-r data-w="1">${[...t].map(c=>`<span class="ch">${c}</span>`).join('')}</span>`.replace('class="w"',g?'class="w" style="color:#6E7180"':'class="w"');
+const words=(s)=>s.split(' ').map(x=>x[0]=='*'?wd(x.slice(1),1):wd(x)).join('');
+$('tr').innerHTML=`<span style="position:relative;display:flex;flex-direction:column;gap:.26em;font-size:.72em">${words('*Designing prompts')}${words('that listen *first.')}</span>`+ob('#FF6B4A',-12,chat)+words('*Asking')+`<span class="grp">${lab('one pause','#DDAD95',-8)}${lab('four questions','#B0AEC6',6)}</span>`+words('*before the')+words('send.')+ob('#F4E3D3',0,star)+ob('#EFCEBE',0,orb)+words('Your words')+words('*stay')+words('on top')+words('*–')+lab('verbatim','#EFCEBE',-8)+ob('#CFE3EE',10,chat)+lab('local-first','#B0AEC6',3)+words('*and')+words('*a')+lab('your key','#CFE3EE',-10)+ob('#FF6B4A',-8,cap)+words('brief')+words('that')+words('gets')+words('real')+words('answers,')+words('*from')+words('Gemini,')+words('Groq,')+words('ChatGPT')+words('*and')+words('Claude.')+`<span style="width:30vw"></span>`;
+/* ===== EDIT YOUR DETAILS HERE ===== */
+const CONFIG={linkedin:'https://www.linkedin.com/in/thakurabhinavsinghparihar/',github:'https://github.com/abhinavsinghparihar',email:'thakurabhinavsinghparihar@gmail.com'};
+(()=>{const set=(id,href,t)=>{const a=document.getElementById(id),ok=href&&!/^YOUR_/.test(href.replace(/^mailto:/,''));if(ok){a.href=href;if(t)document.getElementById(t).textContent=href.replace('mailto:','')}else a.classList.add('off')};
+set('c-li',CONFIG.linkedin);set('c-gh',CONFIG.github);set('c-em',/^YOUR_/.test(CONFIG.email)?'':'mailto:'+CONFIG.email,'c-emt')})();
+addEventListener('resize',size);frame();
+</script></body></html>
